@@ -44,6 +44,7 @@
 \RequirePackage{multirow}
 \RequirePackage{makecell}  % multirowcell
 \RequirePackage{longtable}
+\RequirePackage{multicol}
 \RequirePackage[dvipsnames]{xcolor}
 \RequirePackage{tikz}
 \RequirePackage[skins]{tcolorbox}  % required by tikz to make the header
@@ -65,9 +66,9 @@
     pdfborder={0 0 0},% No border around links
     pdfauthor={\@name},%
     pdftitle={%
-      \ifdef{\@zh}{简历 | \@name}{Resume | \@name}%
-      \ifdef{\@tagline}{ | \@tagline}{}%
-    },%
+        \ifdef{\@zh}{简历 | \@name}{Resume | \@name}%
+        \ifdef{\@tagline}{ | \@tagline}{}%
+      },%
     pdfkeywords={\ifdef{\@keywords}{\@keywords}{}},%
   }%
 }
@@ -164,7 +165,7 @@
 
 \newcommand*{\creativecommons}[2]{%
   \href{https://creativecommons.org/licenses/#1/#2/}%
-    {\faCreativeCommons{} \uppercase{#1} #2}%
+  {\faCreativeCommons{} \uppercase{#1} #2}%
 }
 
 \newcommand*{\githublink}[2]{%
@@ -181,7 +182,7 @@
 % Icon: \icon[size]{\faICON}
 \NewDocumentCommand{\icon}{om}{
   {\IfValueTF{#1}{#1}{\relsize{\@iconscale}}%
-   \makebox[1em][c]{\textcolor{symbolcolor}{#2}}}%
+      \makebox[1em][c]{\textcolor{symbolcolor}{#2}}}%
   \hspace{0.2em}\strut%
 }
 
@@ -203,12 +204,12 @@
 \newcommand*{\tag}[1]{%
   \tikz[baseline]
   \node[anchor=base,
-        draw=accentcolor!40,
-        rounded corners=0.5ex,
-        inner xsep=0.8ex,
-        inner ysep=0.5ex,
-        text height=1.6ex,
-        text depth=0.4ex]{#1};
+    draw=accentcolor!40,
+    rounded corners=0.5ex,
+    inner xsep=0.8ex,
+    inner ysep=0.5ex,
+    text height=1.6ex,
+    text depth=0.4ex]{#1};
 }
 
 \newcommand*{\tags}[1]{%
@@ -247,8 +248,8 @@
   \def\@lastname{#2}
   \def\@name{%
     \ifdef{\@zh}%
-      {\@lastname\@firstname}%
-      {\textsc{\@firstname} \@lastname}%
+    {\@lastname\@firstname}%
+    {\textsc{\@firstname} \@lastname}%
   }
 }
 % Tag line
@@ -275,10 +276,10 @@
     \begin{minipage}{\@photo@width}
       \ifdefstring{\@photo@shape}{square}{%
         \tikz\path[fill overzoom image={#3}]
-          rectangle (\linewidth, \linewidth);% (suppress blank)
+        rectangle (\linewidth, \linewidth);% (suppress blank)
       }{%
         \tikz\path[fill overzoom image={#3}]
-          circle[radius=0.5\linewidth];% (suppress blank)
+        circle[radius=0.5\linewidth];% (suppress blank)
       }%
     \end{minipage}% (suppress blank)
   }
@@ -304,14 +305,14 @@
 % LinkedIn: \linkedin{<username>}
 \newcommand*{\linkedin}[1]{%
   \iconlink{\linkedinSymbol}%
-    {https://www.linkedin.com/in/#1}%
-    {linkedin.com/in/#1}%
+  {https://www.linkedin.com/in/#1}%
+  {linkedin.com/in/#1}%
 }
 % GitHub: \github{<username>}
 \newcommand*{\github}[1]{%
   \iconlink{\githubSymbol}%
-    {https://github.com/#1}%
-    {\texttt{github.com/#1}}%
+  {https://github.com/#1}%
+  {\texttt{github.com/#1}}%
 }
 % Email address
 \newcommand*{\email}[1]{%
@@ -332,8 +333,8 @@
   \begin{minipage}{\@profile@width}
     {\LARGE\bfseries\color{accentcolor} \@name}
     \ifdef{\@tagline}{%
-      \medskip \\
-      {\large \@tagline}
+    \medskip \\
+    {\large \@tagline}
     }{}
     \medskip \\
     \@profile
@@ -371,9 +372,9 @@
 \newcommand*{\sectionTitle}[2]{%
   \section{%
     \texorpdfstring%
-      {\color{accentcolor}{\icon{#2} \textbf{#1}}}%
-      {#1}%
-  }
+    {\color{accentcolor}{\icon{#2} \textbf{#1}}}%
+    {#1}%
+   }
 }
 
 % Extra array column types
@@ -384,10 +385,10 @@
 
 % Basic entries listing
 \NewDocumentEnvironment{entries}{o}{%
-  \IfValueTF{#1}%
-    {\begin{tabular}{R{\leftcolwidth} #1 L{\rightcolwidth}}}%
-    {\begin{tabular}{R{\leftcolwidth} L{\rightcolwidth}}}%
-}{%
+\IfValueTF{#1}%
+{\begin{tabular}{R{\leftcolwidth} #1 L{\rightcolwidth}}}%
+{\begin{tabular}{R{\leftcolwidth} L{\rightcolwidth}}}%
+    }{%
   \end{tabular}
 }
 
@@ -406,12 +407,12 @@
 
 % \begin{competences}[width]
 \NewDocumentEnvironment{competences}{o}{%
-  \IfValueTF{#1}{%
-    \begin{tabular}{R{#1} L{\dimexpr \textwidth - #1 - 4\tabcolsep}}
-  }{%
-    \begin{tabular}{R{\leftcolwidth} L{\rightcolwidth}}
-  }
+\IfValueTF{#1}{%
+  \begin{tabular}{R{#1} L{\dimexpr \textwidth - #1 - 4\tabcolsep}}
 }{%
+  \begin{tabular}{R{\leftcolwidth} L{\rightcolwidth}}
+    }
+    }{%
   \end{tabular}
 }
 
@@ -425,7 +426,7 @@
 
 \NewDocumentEnvironment{educations}{}{%
   \begin{tabular}{R{\leftcolwidth} | L{\rightcolwidth}}
-}{%
+    }{%
   \end{tabular}
 }
 
@@ -452,7 +453,7 @@
 
 \NewDocumentEnvironment{projects}{}{%
   \begin{longtable}{R{\leftcolwidth} | L{\rightcolwidth}}
-}{%
+    }{%
   \end{longtable}
 }
 
@@ -486,7 +487,7 @@
 
 \NewDocumentEnvironment{experiences}{}{%
   \begin{longtable}{R{\leftcolwidth} | L{\rightcolwidth}}
-}{%
+    }{%
   \end{longtable}
 }
 
@@ -500,9 +501,9 @@
   #2 & #3 \\*
   \IfValueT{#1}{#1}
   \IfNoValueOrEmptyTF{#4}{}{%
-     & \begin{minipage}[t]{\rightcolwidth}
-         #4
-       \end{minipage} \\*
+    & \begin{minipage}[t]{\rightcolwidth}
+      #4
+    \end{minipage} \\*
   }
   \IfValueT{#5}{%
     & \footnotesize{\tags{#5}} \\
@@ -529,13 +530,13 @@
 
 \NewDocumentEnvironment{skills}{}{%
   \begin{tabular}{R{\leftcolwidth} L{\rightcolwidth}}
-}{%
+    }{%
   \end{tabular}
 }
 
 \NewDocumentCommand{\skill}{m m}{
   \textbf{#1} &
-    \foreach \x in {1,...,5}{%
+  \foreach \x in {1,...,5}{%
       \color{accentcolor!80}{%
         \ifnumgreater{\x}{#2}{\faCircleNotch}{\faCircle}
       }
@@ -556,10 +557,10 @@
   \hspace{1em}
   \begin{minipage}[t]{\dimexpr(\linewidth/3) - 3em}
     \begin{tabular}{>{}l >{}l}
-      \multicolumn{2}{l}{\textbf{#1}}\\
-      \multicolumn{2}{l}{\emph{#2}, \textsc{#3}}\\
-      \quad \mailSymbol & \href{mailto:#4}{#4} \\
-      \quad \phoneSymbol & #5 \\
+      \multicolumn{2}{l}{\textbf{#1}}            \\
+      \multicolumn{2}{l}{\emph{#2}, \textsc{#3}} \\
+      \quad \mailSymbol  & \href{mailto:#4}{#4}  \\
+      \quad \phoneSymbol & #5                    \\
     \end{tabular}
   \end{minipage}%
 }

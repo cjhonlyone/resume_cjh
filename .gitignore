@@ -4,6 +4,8 @@
 *.log
 *.out
 *.xdv
+*.gz
+.vscode/*
 auto/
 photos/
 photo.*
