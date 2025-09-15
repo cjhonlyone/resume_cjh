@@ -18,7 +18,7 @@
 
 \name{嘉辉}{曹}
 
-\keywords{BSD, Linux, Programming, Python, C, Shell, DevOps, SysAdmin}
+\keywords{MIMO Radar, Signal Processing, FPGA, Embedded Systems, Verilog, Python, C}
 
 % \tagline{\texorpdfstring{\icon{\faBinoculars} }{}<position-to-look-for>}
 % \tagline{<current-position>}
@@ -153,54 +153,103 @@
 
 \textbf{助教工作}
 \begin{itemize}
-  \item 担任本科生课程助教，包括4学期《电子设计基础训练》、3学期《综合创新》，1学期《数字信号处理》，获评北航学院优秀助教。
-  \item 担任研究生课程助教，包括3学期《通信综合实验》、1学期《软件无线电》助教。
-  \item 参加电赛培训，电赛指导，参与电子设计竞赛集训(2020-2022年)，FPGA开发和嵌入式系统设计
+  \item 担任本科生课程助教，包括4学期《电子设计基础训练》（累计指导学生300+人）、3学期《综合创新》、1学期《数字信号处理》，获评\textbf{北航学院优秀助教}
+  \item 担任研究生课程助教，包括3学期《通信综合实验》、1学期《软件无线电》
+  \item 参与电子设计竞赛集训指导工作（2020-2025年），负责FPGA开发和嵌入式系统设计培训
 \end{itemize}
 
 \textbf{实验开发}
 \begin{itemize}
-  \item 设计程序框架并移植典型实验教学例程至通用实验板，包括OpenWifi、OpenOFDM、OpenAirInterface，优化实验流程，编写详细实验指导书，降低学生实验门槛并提高实验效率
-  \item 设计无线通信实验套件（FM通信板），利用分立元件搭建FM调制解调电路，保留关键环路节点测试点
-  \item 设计数字信号处理实验系统（DSP实验板），实现汇编FIR/IIR滤波器、FFT频谱分析等数字信号处理核心算法，开发配套实验软件，支持参数可调的滤波器设计与实时信号处理效果展示
-  \item 设计音频实验板，集成音频采集、处理功能，支持实时音频效果处理，开发音频处理算法库，包括混响、均衡器和噪声抑制等效果模块
+  \item 设计程序框架并移植典型实验教学例程至通用实验板，包括OpenWifi、OpenOFDM、OpenAirInterface等开源项目，编写详细实验指导书，降低学生实验门槛
+  \item 设计无线通信实验套件（FM通信板），利用分立元件搭建FM调制解调电路，保留关键环路节点测试点，已应用于2届学生实验教学
+  \item 设计数字信号处理实验系统（DSP实验板），实现汇编FIR/IIR滤波器、FFT频谱分析等算法，开发配套实验软件，支持参数可调的滤波器设计，已应用于2届学生实验教学
+  \item 设计音频实验板，集成音频采集、处理功能，支持实时音频效果处理，开发音频处理算法库，包括混响、均衡器和噪声抑制等10+种效果模块
 \end{itemize}
 
 \textbf{教学工具开发}
 \begin{itemize}
-  \item \textbf{试卷批阅工具}\\
-        封闭期间开发图片/PDF试卷批阅工具，支持标记得分并生成统一格式的批阅后试卷；
-        设计自动导出功能，生成包含所有学生得分明细的汇总表格，方便按题目评估学生答题情况与试卷难度；
+  \item \textbf{试卷批阅工具（Python+GUI）}\\
+        线上教学期间开发图片/PDF试卷批阅工具，支持标记得分并生成统一格式的批阅后试卷；
+        设计自动导出功能，生成包含所有学生得分明细的汇总表格；
         建立试卷评分与试卷文件的索引系统，方便复核与成绩查询；
-        该工具显著提高了线上教学期间试卷批阅效率，在本实验室范围内采用。
-  \item \textbf{试卷扫描整理工具}\\
+        该工具已在本实验室使用，累计处理试卷2000+份，\textbf{批阅效率提升70\%}。
+  \item \textbf{试卷扫描整理工具（Python+OpenCV+OCR）}\\
         开发基于计算机视觉的试卷扫描整理工具，支持根据人工建立的索引或自动识别的学号进行文件重命名；
-        实现按学生自动组合多页试卷功能，减少教师重复性劳动；
-        集成批量处理功能，大幅提高了教学管理效率，每学期可节省约120小时的人工整理时间。
-  \item \textbf{数字信号处理教学软件}\\
-        开发基于计算机视觉的数字信号处理教学软件，支持实时信号处理与可视化；
-        实现多种数字信号处理算法的教学演示，包括滤波、变换等；
-        集成实验数据记录与分析功能，方便学生进行实验结果的复现与分析。
+        实现按学生自动组合多页试卷功能；
+        集成批量处理功能，\textbf{每学期节省人工整理时间约120小时}，已在学院教务处期末电子化试卷时批量使用。
+  \item \textbf{数字信号处理教学软件（MATLAB）}\\
+        开发数字信号处理教学软件，支持实时信号处理与可视化；
+        实现4+种数字信号处理教学内容的要点演示，包括DFT/FFT、滤波器设计与实现、STFT、群延迟等；
+        支持交互式参数调整，便于理解算法原理与效果；
+        集成实验数据记录与分析功能，即将用于下一学年《数字信号处理》课程教学。
 \end{itemize}
 
 \textbf{教程编写}
 \begin{itemize}
-  \item \textbf{《通信原理频谱分析实践教程》}，详细通过图示与文字介绍通信信号频谱分析原理
-  \item \textbf{《CRC校验原理与实现指南》}，从理论到代码实现全面讲解CRC算法
+  \item \textbf{《通信原理频谱分析实践教程》}\\
+        针对通信信号频谱分析理论教学中的重难点，系统梳理公式推导易错环节，
+        通过详细的数学推导阐释通信信号频谱分析原理，
+        并提供完整的MATLAB仿真代码与实例验证
+  \item \textbf{《CRC校验原理与实现指南》}\\
+        针对现有教材对CRC初值作用机制阐述不足的问题，
+        从数学理论基础出发，全面讲解CRC算法的设计原理与实现细节，
+        提供C语言与Verilog硬件描述语言两种完整实现方案
 \end{itemize}
 
 %======================================================================
 \sectionTitle{项目经历}{\faCode}
 %======================================================================
 \begin{itemize}
-  \item 朔黄铁路无人机检测系统
-  \item 基于机器学习的青光眼筛查系统
-  \item QPSK 时分多址组网系统
-  \item 多路 FLASH 同步控制器（github 91 Stars）
-  \item 多功能数据采集系统
-  \item 基于RISCV的网络通信的Soc设计（github 68 Stars）
-  \item 扩频通信系统
-  \item 广义模糊函数
+  \item \textbf{朔黄铁路无人机检测系统}（2017年）\\
+        \textbf{技术栈：}Python, OpenCV, Caffe, Qt C++, Fast R-CNN\\
+        \textbf{我的贡献：}参与Fast R-CNN目标检测模型的训练与优化，制作铁路场景数据集；
+        负责Qt C++开发实时视频处理软件，实现铁轨与无人机的检测、分割和跟踪功能。
+
+  \item \textbf{基于机器学习的青光眼筛查系统}（2018年）\\
+        \textbf{技术栈：}Java, TensorFlow, OpenCV \\
+        \textbf{我的贡献：}负责开发医生端操作Web界面，集成眼底图像处理与分析功能；
+        优化深度学习模型推理流程，加速单张图像处理时间，支持筛查结果追踪。
+
+  \item \textbf{QPSK时分多址组网系统}（2019年，主要负责）\\
+        \textbf{技术栈：}Verilog, ZYNQ, PTP协议\\
+        \textbf{核心功能：}在FPGA中实现非相干QPSK调制解调IP核，支持可配置比特速率；
+        结合ZYNQ的ARM核开发TDMA时隙分配算法，支持最多64个节点同时通信；
+        通过PTP协议实现\textbf{纳秒级时间同步}，保证TDMA时隙分配精度。
+
+  \item \textbf{多路FLASH同步控制器}（2020-2021年，主要负责，开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 96 Stars 43 Forks}}）\\
+        \textbf{技术栈：}Verilog, ONFI 2.1, AXI总线, DMA\\
+        \textbf{核心功能：}设计支持ONFI 2.1标准的多路FLASH控制器IP，兼容多种FLASH型号；
+        实现Multiplane-cache写入模式，优化数据传输效率；
+        通过AXI4总线与处理器通信，支持DMA高速数据传输；
+        实测写入速度48MB/s，读取速度93MB/s。
+
+  \item \textbf{基于RISC-V的网络通信SoC设计}（2020年，主要负责，开源项目，\link{https://github.com/cjhonlyone/picorv32_Xilinx}{\textbf{GitHub 73 Stars 21 Forks}}）\\
+        \textbf{技术栈：}RISC-V, PicoRV32, Verilog, LWIP, DMAC\\
+        \textbf{核心功能：}集成PicoRV32 RISC-V软核、128KB RAM、以太网控制器、DMA控制器；
+        移植LWIP协议栈，实现完整的TCP/IP网络通信功能；
+        网络传输速度达100Mbps，为无嵌入式ARM核的FPGA提供了高效网络解决方案与完整的开源参考实现。
+
+  \item \textbf{多功能数据采集系统}（2021年，主要负责）\\
+        \textbf{技术栈：}Verilog, ZYNQ, FTP协议, SD卡存储\\
+        \textbf{核心功能：}基于ZYNQ的多通道高速数据采集系统，支持同时采集4路模拟信号；
+        实现灵活触发模式：外部触发（幅度/频率/数字波形解析）、软件触发、定时触发；
+        集成智能存储管理：数据存储至SD卡，自动删除历史数据防止存储溢出；
+        支持FTP远程传输和实时波形分析功能；
+        采样率最高100MSPS，存储深度可达2GB，离线存储容量64GB，数据传输速率62.5MB/s。
+
+  \item \textbf{扩频通信系统}（2022年，主要负责）\\
+        \textbf{技术栈：}Verilog, FPGA, QPSK/OQPSK/BPSK, AXI总线\\
+        \textbf{核心功能：}设计可配置扩频通信IP核，支持多种调制方式；
+        实现可变扩频码和序列长度，符号速率动态可调；
+        集成相干解调模块，包含码环和载波环同步算法；
+        通道数量支持一键配置，便于多通道并行处理；
+        最高传输速率70Mbps，适用于长距离抗干扰通信。
+
+  \item \textbf{AXI IP核设计套件}（2019-2025年，主要负责，开源项目，\textbf{GitHub 10 Stars}）\\
+        \textbf{包含组件：}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
+        \textbf{核心功能：}提供标准化、可复用的AXI总线IP核，简化FPGA系统集成；
+        支持AXI4-Lite协议，便于与各种处理器和SoC平台集成；
+        为FPGA开发者提供了经过验证的IP核库，显著降低开发周期。
 \end{itemize}
 
 % %======================================================================
