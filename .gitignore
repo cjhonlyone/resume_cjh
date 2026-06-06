@@ -5,10 +5,8 @@
 *.out
 *.xdv
 *.gz
-.vscode/*
 auto/
 photos/
-photo.*
 submitted/
 dist/
 *.tar.bz2

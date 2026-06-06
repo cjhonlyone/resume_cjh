@@ -1,0 +1,34 @@
+{
+    "latex-workshop.formatting.latex": "none",
+    "latex-workshop.latex.recipe.default": "labguide-xelatex",
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "labguide-xelatex",
+            "tools": [
+                "xelatexmk"
+            ]
+        }
+    ],
+    "editor.formatOnSave": false,
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.latex.build.clearLog.everyRecipeStep.enabled": false,
+    "latex-workshop.latex.tools": [
+        {
+            "name": "xelatexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-xelatex",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {
+                "TEXINPUTS": ".:..::"
+            }
+        }
+    ],
+    "outline.problems.colors": true,
+    "problems.visibility": false
+}
