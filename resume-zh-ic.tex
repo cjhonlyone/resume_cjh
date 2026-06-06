@@ -121,46 +121,58 @@
 % TODO（建议自行补充，突出 IC 前端能力）：每个 IP 可加 1) 是否编写 Testbench/仿真验证、是否做时序收敛；
 % 2) 资源占用（LUT/FF/BRAM/DSP）与工作频率 Fmax；3) RTL 是否可迁移至 ASIC 流程。无真实数据请勿填写。
 \begin{itemize}
-      \item \textbf{多路 FLASH 同步控制器}（2020-2021年，主要负责，开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 96 Stars 43 Forks}}）\\
-            \textbf{技术栈：}Verilog（可综合 RTL）, ONFI 2.1, AXI4 总线, DMA\\
-            \textbf{核心功能：}设计支持 ONFI 2.1 标准的多路 NAND Flash 控制器 IP，兼容多种 Flash 型号；
+      \item \textbf{FlexDAR 数据采集记录固件 · AI 辅助开发实践}（2026年，研究所项目，主要负责）\\
+            \textbf{技术栈：}C, FreeRTOS, Zynq/ZynqMP, Verilog, Docker, Git；GitHub Copilot / Claude Code\\
+            \textbf{项目：}配置驱动、分层解耦（HAL/OSAL/Core）的多通道数据采集记录固件，一套代码兼容 Zynq-7000/ZynqMP 真实硬件与 Linux 仿真；PL 侧 HDLC 通信 IP 与 NAND Flash 控制器 IP；设计日志结构存储引擎（LSS，含坏块管理与磨损均衡），后端兼容 NAND Flash/eMMC/SD；支持 TCP/UDP/USB 接口数据传输，实测 24MB/s。\\
+            \textbf{AI 辅助开发：}以命令行工具链（Makefile + Vitis xsct/xsdb）实现编译→加载→运行→日志全流程自动化，由 AI 读取编译错误与运行日志自动迭代修复；
+            搭建远程开发环境（Linux 主仓库 + Windows Vivado/JTAG + SSH，Docker 隔离多版本 Vivado 工具链）；
+            以\textbf{需求文档、单元/集成测试、API 注释与高频小提交的 Git 版本控制}约束 AI 能力边界、规避难维护代码，2 个月内完成从零到可用。
+
+      \item \textbf{多路 FLASH 同步控制器}（2020-2021年，个人开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 109 Stars 46 Forks}}）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, AXI4 总线, DMA\\
+            \textbf{核心功能：}设计支持主要 ONFI 2.1 标准的多路 NAND Flash 控制器 IP，兼容多种 Flash 型号；
             实现 Multiplane-cache 写入模式优化吞吐；
             通过 AXI4 总线与处理器通信并支持 DMA 高速传输；
             实测写入 48MB/s、读取 93MB/s。
 
-      \item \textbf{基于 RISC-V 的网络通信 SoC 设计}（2020年，主要负责，开源项目，\link{https://github.com/cjhonlyone/picorv32_Xilinx}{\textbf{GitHub 73 Stars 21 Forks}}）\\
-            \textbf{技术栈：}RISC-V, PicoRV32, Verilog（可综合 RTL）, LWIP, DMAC\\
+      \item \textbf{基于 RISC-V 的网络通信 SoC 设计}（2020年，个人开源项目，\link{https://github.com/cjhonlyone/picorv32_Xilinx}{\textbf{GitHub 79 Stars 22 Forks}}）\\
+            \textbf{技术栈：}RISC-V, PicoRV32, Verilog（可综合 RTL）, LWIP\\
             \textbf{核心功能：}集成 PicoRV32 RISC-V 软核、128KB RAM、以太网控制器、DMA 控制器；
             移植 LWIP 协议栈实现完整 TCP/IP 通信；
-            网络传输达 100Mbps，为无 ARM 硬核的 FPGA 提供完整开源参考实现。
+            为无 ARM 硬核的 FPGA 提供完整百兆网络通信开源参考实现。
 
-      \item \textbf{扩频通信系统}（2022年，主要负责）\\
-            \textbf{技术栈：}Verilog（可综合 RTL）, FPGA, QPSK/OQPSK/BPSK, AXI 总线\\
+      \item \textbf{扩频通信系统}（2022年，研究所项目）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, QPSK/OQPSK/BPSK\\
             \textbf{核心功能：}设计参数可配置的扩频通信 IP 核，支持多种调制方式与可变扩频码/序列长度；
             集成相干解调（码环与载波环同步）模块；
             通道数一键配置便于并行处理；
             最高传输速率 70Mbps，适用于长距离抗干扰通信。
 
-      \item \textbf{QPSK 时分多址组网系统}（2019年，主要负责）\\
+      \item \textbf{QPSK 时分多址组网系统}（2019年，研究所项目）\\
             \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, PTP 协议\\
             \textbf{核心功能：}在 FPGA 中实现非相干 QPSK 调制解调 IP 核，支持可配置比特速率；
             结合 ZYNQ 的 ARM 核开发 TDMA 时隙分配算法，支持最多 64 节点同时通信；
             通过 PTP 协议实现\textbf{纳秒级时间同步}，保证 TDMA 时隙精度。
 
-      \item \textbf{多功能数据采集系统}（2021年，主要负责）\\
+      \item \textbf{多功能数据采集系统}（2021年，企业项目）\\
             \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, FTP 协议, SD 卡存储\\
             \textbf{核心功能：}基于 ZYNQ 的多通道高速采集系统，支持同时采集 4 路模拟信号；
             实现外部（幅度/频率/数字波形解析）、软件、定时多种触发模式；
-            集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析；
-            采样率最高 100MSPS，存储深度 2GB，离线容量 64GB，传输速率 62.5MB/s。
+            集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析。
 
-      \item \textbf{AXI IP 核设计套件}（2019-2025年，主要负责，开源项目，\textbf{GitHub 10 Stars}）\\
+      \item \textbf{多功能数据采集系统}（2021年，企业项目）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, FTP 协议, SD 卡存储\\
+            \textbf{核心功能：}基于 ZYNQ 的多通道高速采集系统，支持同时采集 4 路模拟信号；
+            实现外部（幅度/频率/数字波形解析）、软件、定时多种触发模式；
+            集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析。
+
+      \item \textbf{AXI IP 核设计套件}（2019-2025年，个人开源项目，\textbf{GitHub 80+ Stars}）\\
             \textbf{包含组件：}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
             \textbf{核心功能：}提供标准化、可复用的 AXI4-Lite IP 核库，简化 FPGA/SoC 系统集成；
             经验证可复用，显著降低开发周期。
 
       \item \textbf{早期视觉/软件项目}\\
-            \textbf{朔黄铁路无人机检测系统}（2017，Python/OpenCV/Caffe/Qt C++/Fast R-CNN）：训练目标检测模型并制作铁路数据集，开发 Qt C++ 实时视频处理软件实现铁轨与无人机检测、分割、跟踪；
+            \textbf{朔黄铁路无人机检测系统}（2017，Python/OpenCV/Caffe/Qt C++/Fast R-CNN）：训练目标检测模型并制作铁路数据集，开发 Qt C++ 实时视频处理软件实现铁轨与无人机检测、分割、跟踪；\\
             \textbf{青光眼筛查系统}（2018，Java/TensorFlow/OpenCV）：开发医生端 Web 界面，集成眼底图像处理并优化模型推理速度。
 \end{itemize}
 
