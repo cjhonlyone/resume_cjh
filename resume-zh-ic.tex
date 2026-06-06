@@ -121,12 +121,11 @@
 % TODO（建议自行补充，突出 IC 前端能力）：每个 IP 可加 1) 是否编写 Testbench/仿真验证、是否做时序收敛；
 % 2) 资源占用（LUT/FF/BRAM/DSP）与工作频率 Fmax；3) RTL 是否可迁移至 ASIC 流程。无真实数据请勿填写。
 \begin{itemize}
-      \item \textbf{FlexDAR 数据采集记录固件 · AI 辅助开发实践}（2026年，研究所项目，主要负责）\\
-            \textbf{技术栈：}C, FreeRTOS, Zynq/ZynqMP, Verilog, Docker, Git；GitHub Copilot / Claude Code\\
-            \textbf{项目：}配置驱动、分层解耦（HAL/OSAL/Core）的多通道数据采集记录固件，一套代码兼容 Zynq-7000/ZynqMP 真实硬件与 Linux 仿真；PL 侧 HDLC 通信 IP 与 NAND Flash 控制器 IP；设计日志结构存储引擎（LSS，含坏块管理与磨损均衡），后端兼容 NAND Flash/eMMC/SD；支持 TCP/UDP/USB 接口数据传输，实测 24MB/s。\\
-            \textbf{AI 辅助开发：}以命令行工具链（Makefile + Vitis xsct/xsdb）实现编译→加载→运行→日志全流程自动化，由 AI 读取编译错误与运行日志自动迭代修复；
-            搭建远程开发环境（Linux 主仓库 + Windows Vivado/JTAG + SSH，Docker 隔离多版本 Vivado 工具链）；
-            以\textbf{需求文档、单元/集成测试、API 注释与高频小提交的 Git 版本控制}约束 AI 能力边界、规避难维护代码，2 个月内完成从零到可用。
+      \item \textbf{数据采集系统 · AI 辅助开发实践}（2026年，研究所项目）\\
+            \textbf{技术栈：}C/C++, Verilog, FreeRTOS, Zynq/ZynqMP；GitHub Copilot / Claude Code\\
+            \textbf{项目：}配置驱动、分层解耦（HAL/OSAL/Core）的多通道数据采集系统，设计Portable层使一套代码兼容 Zynq-7000/ZynqMP 真实硬件与 Linux 仿真；设计日志结构存储引擎，后端兼容 NAND Flash/eMMC/SD；支持 TCP/UDP/USB 接口数据传输，实测 24MB/s。\\
+            \textbf{AI 辅助开发：}以命令行工具链（Makefile + Vitis tcl脚本 + scpi 仪器控制）实现编译→加载→运行→日志全流程自动化；
+            以\textbf{需求文档、单元/集成测试、API 注释与高频小提交的 Git 版本控制}约束 AI 能力边界、规避难维护代码，2 个月内完成从零到稳定。
 
       \item \textbf{多路 FLASH 同步控制器}（2020-2021年，个人开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 109 Stars 46 Forks}}）\\
             \textbf{技术栈：}Verilog（可综合 RTL）, AXI4 总线, DMA\\
@@ -153,12 +152,6 @@
             \textbf{核心功能：}在 FPGA 中实现非相干 QPSK 调制解调 IP 核，支持可配置比特速率；
             结合 ZYNQ 的 ARM 核开发 TDMA 时隙分配算法，支持最多 64 节点同时通信；
             通过 PTP 协议实现\textbf{纳秒级时间同步}，保证 TDMA 时隙精度。
-
-      \item \textbf{多功能数据采集系统}（2021年，企业项目）\\
-            \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, FTP 协议, SD 卡存储\\
-            \textbf{核心功能：}基于 ZYNQ 的多通道高速采集系统，支持同时采集 4 路模拟信号；
-            实现外部（幅度/频率/数字波形解析）、软件、定时多种触发模式；
-            集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析。
 
       \item \textbf{多功能数据采集系统}（2021年，企业项目）\\
             \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, FTP 协议, SD 卡存储\\
