@@ -1,0 +1,288 @@
+%%
+%% Copyright (c) 2018-2020 Weitian LI <wt@liwt.net>
+%% CC BY 4.0 License
+%%
+%% Created: 2018-04-11
+%%
+
+% Chinese version
+\documentclass[zh]{resume}
+
+% File information shown at the footer of the last page
+\fileinfo{%
+  \faCopyright{} 2024--2025, Jiahui Cao \hspace{0.5em}
+  \creativecommons{by}{4.0} \hspace{0.5em}
+  \githublink{cjhonlyone}{resume} \hspace{0.5em}
+  \faEdit{} \today
+}
+
+\name{嘉辉}{曹}
+
+\keywords{MIMO Radar, Signal Processing, FPGA, Embedded Systems, Verilog, Python, C}
+
+% \tagline{\texorpdfstring{\icon{\faBinoculars} }{}<position-to-look-for>}
+% \tagline{<current-position>}
+
+% \photo[
+%   shape=<circular|square>,    % default is circular
+%   position=<left|right>,      % default is left
+% ]{<width>}{<filename>}
+% Example:
+\photo[shape=square]{5em}{photo}
+
+\profile{
+  \mobile{131-2120-3782}
+  \email{caojiahui@buaa.edu.cn}
+  \github{cjhonlyone} \\
+  \university{北京航空航天大学}
+  \degree{信号与信息处理 \textbullet 博士}
+  \birthday{1997-03-01}
+  \address{甘肃}
+  % Custom information:
+  % \icontext{<icon>}{<text>}
+  % \iconlink{<icon>}{<link>}{<text>}
+}
+
+\begin{document}
+\makeheader
+
+%======================================================================
+% Summary & Objectives
+%======================================================================
+\begin{abstract}
+      信号与信息处理专业博士研究生，有 7 年数字电路、FPGA 与嵌入式系统设计开发经验，
+      熟练掌握 Verilog 与 C/Python 编程，擅长 RTL 设计与可综合 IP 核开发。
+      主导设计过 NAND Flash 控制器、RISC-V 网络通信 SoC、扩频/QPSK 通信调制解调等多款 IP 核，
+      涵盖 AXI 总线、DMA、高速接口与高速实时信号处理的硬件实现。
+      有扎实的数学与信号处理理论基础，博士期间研究 MIMO 雷达波形优化算法（含梯度下降/自动微分等可硬件化方法）。
+      在 \link{https://github.com/cjhonlyone}{GitHub} 上开源多个 FPGA/IP 项目，累计获得数百 Stars。
+
+\end{abstract}
+
+% %======================================================================
+% \sectionTitle{技能和语言}{\faWrench}
+% %======================================================================
+% \begin{competences}
+%   \comptence{操作系统}{%
+%     \icon{\faLinux} Linux （10 年），
+%     \icon{\faFreebsd} DragonFly BSD \& FreeBSD （7 年）
+%   }
+%   \comptence{编程}{%
+%     Python, C, Shell, R, Tcl/Tk
+%   }
+%   \comptence{工具}{%
+%     SSH, Git, Make, Tmux, Vi, Ansible
+%   }
+%   \comptence{数据分析}{%
+%     R, Pandas; Matplotlib, ggplot2; Keras, Scikit-learn
+%   }
+%   \comptence{网站开发}{%
+%     Flask, JavaScript, jQuery, Bootstrap
+%   }
+%   \comptence{\icon{\faLanguage} 语言}{
+%     \textbf{英语} --- 读写（优良），听说（日常交流）
+%   }
+% \end{competences}
+
+%======================================================================
+\sectionTitle{教育背景}{\faGraduationCap}
+%======================================================================
+\begin{educations}
+      \education%
+      {2021.09}%
+      [2026.06]%
+      {北京航空航天大学}%
+      {电子信息工程学院}%
+      {信号与信息处理}%
+      {博士（硕转博）}
+
+      \separator{0.5ex}
+      \education%
+      {2019.09}%
+      [2021.06]%
+      {北京航空航天大学}%
+      {电子信息工程学院}%
+      {电子与通信工程}%
+      {硕士生（保研）}
+
+      \separator{0.5ex}
+      \education%
+      {2015.09}%
+      [2019.06]%
+      {北京航空航天大学}%
+      {电子信息工程学院}%
+      {电子信息工程}%
+      {学士}
+\end{educations}
+
+%======================================================================
+\sectionTitle{项目经历}{\faCode}
+%======================================================================
+% TODO（建议自行补充，突出 IC 前端能力）：每个 IP 可加 1) 是否编写 Testbench/仿真验证、是否做时序收敛；
+% 2) 资源占用（LUT/FF/BRAM/DSP）与工作频率 Fmax；3) RTL 是否可迁移至 ASIC 流程。无真实数据请勿填写。
+\begin{itemize}
+      \item \textbf{多路 FLASH 同步控制器}（2020-2021年，主要负责，开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 96 Stars 43 Forks}}）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, ONFI 2.1, AXI4 总线, DMA\\
+            \textbf{核心功能：}设计支持 ONFI 2.1 标准的多路 NAND Flash 控制器 IP，兼容多种 Flash 型号；
+            实现 Multiplane-cache 写入模式优化吞吐；
+            通过 AXI4 总线与处理器通信并支持 DMA 高速传输；
+            实测写入 48MB/s、读取 93MB/s。
+
+      \item \textbf{基于 RISC-V 的网络通信 SoC 设计}（2020年，主要负责，开源项目，\link{https://github.com/cjhonlyone/picorv32_Xilinx}{\textbf{GitHub 73 Stars 21 Forks}}）\\
+            \textbf{技术栈：}RISC-V, PicoRV32, Verilog（可综合 RTL）, LWIP, DMAC\\
+            \textbf{核心功能：}集成 PicoRV32 RISC-V 软核、128KB RAM、以太网控制器、DMA 控制器；
+            移植 LWIP 协议栈实现完整 TCP/IP 通信；
+            网络传输达 100Mbps，为无 ARM 硬核的 FPGA 提供完整开源参考实现。
+
+      \item \textbf{扩频通信系统}（2022年，主要负责）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, FPGA, QPSK/OQPSK/BPSK, AXI 总线\\
+            \textbf{核心功能：}设计参数可配置的扩频通信 IP 核，支持多种调制方式与可变扩频码/序列长度；
+            集成相干解调（码环与载波环同步）模块；
+            通道数一键配置便于并行处理；
+            最高传输速率 70Mbps，适用于长距离抗干扰通信。
+
+      \item \textbf{QPSK 时分多址组网系统}（2019年，主要负责）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, PTP 协议\\
+            \textbf{核心功能：}在 FPGA 中实现非相干 QPSK 调制解调 IP 核，支持可配置比特速率；
+            结合 ZYNQ 的 ARM 核开发 TDMA 时隙分配算法，支持最多 64 节点同时通信；
+            通过 PTP 协议实现\textbf{纳秒级时间同步}，保证 TDMA 时隙精度。
+
+      \item \textbf{多功能数据采集系统}（2021年，主要负责）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, FTP 协议, SD 卡存储\\
+            \textbf{核心功能：}基于 ZYNQ 的多通道高速采集系统，支持同时采集 4 路模拟信号；
+            实现外部（幅度/频率/数字波形解析）、软件、定时多种触发模式；
+            集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析；
+            采样率最高 100MSPS，存储深度 2GB，离线容量 64GB，传输速率 62.5MB/s。
+
+      \item \textbf{AXI IP 核设计套件}（2019-2025年，主要负责，开源项目，\textbf{GitHub 10 Stars}）\\
+            \textbf{包含组件：}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
+            \textbf{核心功能：}提供标准化、可复用的 AXI4-Lite IP 核库，简化 FPGA/SoC 系统集成；
+            经验证可复用，显著降低开发周期。
+
+      \item \textbf{早期视觉/软件项目}\\
+            \textbf{朔黄铁路无人机检测系统}（2017，Python/OpenCV/Caffe/Qt C++/Fast R-CNN）：训练目标检测模型并制作铁路数据集，开发 Qt C++ 实时视频处理软件实现铁轨与无人机检测、分割、跟踪；
+            \textbf{青光眼筛查系统}（2018，Java/TensorFlow/OpenCV）：开发医生端 Web 界面，集成眼底图像处理并优化模型推理速度。
+\end{itemize}
+
+%======================================================================
+\sectionTitle{科研成果}{\faAtom}
+%======================================================================
+\begin{itemize}
+      \item \textbf{J. Cao}, J. Sun, G. Wang, Y. Zhang, W. Wang, and J. Wang, "Neural network-inspired phase-coded waveform design for MIMO radar based on gradient descent," \textit{IEEE Trans. Aerosp. Electron. Syst.}, vol. 61, no. 2, pp. 3748-3762, April 2025. （\textbf{A类，SCI}）\\
+            提出基于梯度下降的相位编码波形设计算法（GD-Based）：以 LSE 函数光滑近似将极小化极大问题转为可微无约束优化，可用 PyTorch 自动微分实现；PSL 较最优正交算法 WeBEST-v 低 1--2\,dB。
+      \item \textbf{J. Cao}, J. Sun, G. Wang, Y. Zhang, W. Wang, and J. Wang, "An Efficient LSEF-Based Algorithm for Binary Phase-Coded MIMO Radar Waveform Design," \textit{Electron. Lett.}, vol.61, no.1, 2025. （\textbf{B类，SCI}）\\
+            提出 LSE 近似的混合搜索算法（LAHSA），并设计向量化增量相关更新，将单次迭代复杂度由 $O(N_t^2 L \log_2 L)$ 降至 $O(N_t L)$；PSL 优于 BiST、WeBEST-d。
+      \item \textbf{J. Cao}, J. Sun, G. Wang, Y. Zhang, W. Wang, and J. Wang, "Piecewise Polynomial Phase-Coded Waveform Design for Enhanced Doppler Tolerance," in \textit{Proc. IEEE Radar Conf.}, Poland, 2025. （\textbf{A类，EI会议}）\\
+            提出分段 Chirplike 波形优化算法（PASCO），经 Sigmoid 映射将约束问题转为无约束求解，兼顾正交性与多普勒容忍性。
+      \item \textbf{J. Cao}, J. Sun, T. Liu, Y. Zhang, W. Wang, and J. Wang, "ADMM-Based Joint Waveform and Filter Optimization for MIMO Radar against ISRJ," in \textit{Proc IET Radar Conf.}, China, 2025. （\textbf{A类，EI会议}）\\
+            提出基于 ADMM 的波形与失配滤波器联合优化算法，显著提升对 ISRJ 干扰的鲁棒性。
+      \item \textbf{J. Cao}, Y. Feng, X. Geng, J. Sun, Y. Zhang and W. Wang, "MIMO Radar Phase-Coded Waveform Design for Spectrum Sharing: A Neural Network Approach," in \textit{Proc. IEEE/CIC Int. Conf. Commun. China (ICCC Workshops)}, 2024, pp. 407-412. （\textbf{EI会议}）\\
+            提出解空间映射网络，以无监督学习联合优化波形正交性与频域约束，可设计频谱零陷波形。
+      \item \textbf{J. Cao}, J. Sun, G. Wang, Y. Zhang, W. Wang, and J. Wang. "Fast gradient-based algorithm for doppler-tolerant radar waveform design" [J]. \textit{Electron. Lett.}, vol.62, no.1, 2026.（\textbf{B类，SCI}）\\
+            提出动态加权的多普勒容忍波形算法，LSE 光滑近似结合自动微分求解非凸问题；PSL 较最优算法低约 1\,dB、计算效率提升达 8 倍。
+      \item \textbf{J. Cao}, J. Sun, G. Wang, Y. Zhang, W. Wang, and J. Wang, "Ambiguity Function Shaping for MIMO Radar via ADMM-Based Unimodular Sequence Design," \textit{IEEE Trans. Aerosp. Electron. Syst.}. （\textbf{在投}）\\
+            提出基于 ADMM 的模糊函数赋形算法，结合 FFT 降低计算耗时；LCZ 内 PSL 较现有方法降低约 2\,dB。
+
+\end{itemize}
+
+%======================================================================
+\sectionTitle{曾获奖项}{\faBriefcase}
+%======================================================================
+\begin{multicols}{2}
+      \begin{itemize}
+            \item 全国大学生数学建模竞赛北京市一等奖
+            \item 北京市集成电路设计大赛一等奖
+            \item 2020 年海峡两岸大学生电子设计邀请赛一等奖
+            \item 全国大学生数学竞赛二等奖
+            \item 全国大学生电子设计竞赛北京市二等奖
+            \item 北航校优秀毕业生
+      \end{itemize}
+\end{multicols}
+
+%======================================================================
+\sectionTitle{实验教学}{\faCogs}
+%======================================================================
+
+\textbf{助教工作}（精简）
+\begin{itemize}
+      \item 多门本/研课程助教（《电子设计基础训练》《数字信号处理》《软件无线电》等），并参与电子设计竞赛集训的 \textbf{FPGA 与嵌入式系统设计}培训（2020-2025），获评\textbf{北航学院优秀助教}
+\end{itemize}
+
+\textbf{实验开发（硬件/电路设计）}
+\begin{itemize}
+      \item 移植 OpenWifi、OpenOFDM、OpenAirInterface 等开源例程至通用实验板并编写实验指导书
+      \item 设计 FM 通信实验板（分立元件 FM 调制解调电路，保留关键环路测试点），已用于 2 届教学
+      \item 设计 DSP 实验板：实现汇编 FIR/IIR 滤波器、FFT 频谱分析，配套参数可调的实验软件，已用于 2 届教学
+      \item 设计音频实验板：集成音频采集/处理，开发含混响、均衡、噪声抑制等 10+ 效果模块的算法库
+\end{itemize}
+
+\textbf{工具与软件开发（编程）}
+\begin{itemize}
+      \item \textbf{试卷批阅工具（Python+GUI）}：标记得分、统一导出与索引复核，累计处理 2000+ 份，\textbf{效率提升 70\%}
+      \item \textbf{试卷扫描整理工具（Python+OpenCV+OCR）}：按学号自动识别/重命名与多页组合，\textbf{每学期省约 120 小时}，已在学院教务处批量使用
+      \item \textbf{数字信号处理教学软件（MATLAB）}：实时信号处理与可视化，演示 DFT/FFT、滤波器设计、STFT、群延迟等，支持交互式参数调整
+\end{itemize}
+
+\textbf{教程编写（编程/算法）}
+\begin{itemize}
+      \item \textbf{《CRC 校验原理与实现指南》}：讲解 CRC 算法设计原理，提供 C 语言与 Verilog 两种完整实现方案
+      \item \textbf{《通信原理频谱分析实践教程》}：梳理频谱分析公式推导易错环节，提供完整 MATLAB 仿真代码与实例
+\end{itemize}
+
+% %======================================================================
+% \sectionTitle{个人项目}{\faCode}
+% %======================================================================
+% \begin{itemize}
+%   \item \link{https://github.com/liweitianux/atoolbox}{\texttt{atoolbox}}:
+%         (Python, Shell)
+%         多年来累积的各种工具，帮助管理系统、执行常用任务、分析天文数据等
+%   \item \link{https://github.com/liweitianux/dfly-update}{\texttt{dfly-update}}:
+%         (Shell)
+%         DragonFly BSD 系统更新程序
+%   \item \link{https://github.com/liweitianux/openrcs}{\texttt{openrcs}}:
+%         (C)
+%         改进 \texttt{OpenBSD RCS}，使其与 \texttt{GNU RCS} 足够兼容
+%   \item \link{https://github.com/liweitianux/fg21sim}{\texttt{fg21sim}}:
+%         (Python)
+%         模拟低频射电天空图像
+%   \item \link{https://github.com/liweitianux/cdae-eor}{\texttt{cdae-eor}}:
+%         (Python, Keras)
+%         使用卷积去噪自动编码器（CDAE）分离宇宙再电离（EoR）信号
+%   \item \link{https://github.com/liweitianux/chandra-acis-analysis}{\texttt{chandra-acis-analysis}}:
+%         (Python, Shell, Tcl)
+%         X~射线天文观测数据的半自动化分析程序
+%   \item \link{https://github.com/liweitianux/resume}{\texttt{resume}}:
+%         (\LaTeX)
+%         \emph{此简历}的模板和源文件
+% \end{itemize}
+
+
+
+% %======================================================================
+% \sectionTitle{实习经历}{\faBriefcase}
+% %======================================================================
+% \begin{experiences}
+%   \experience%
+%   [2018.04]%
+%   {2018.08}%
+%   {数据工程师 @ 上海领脉网络科技（初创公司）}%
+%   [\begin{itemize}
+%       \item 从 Amazon 网页搜索并挖取商品与广告信息
+%             （Python, Requests, BeautifulSoup）
+%       \item 配置 Airflow 服务器和数据库等基础设施，
+%             定期从 Amazon 获取产品销售与广告投放等数据
+%       \item 开发网站（Flask, jQuery），帮助客户优化 Amazon 广告投放
+%     \end{itemize}]
+
+%   \separator{0.5ex}
+%   \experience%
+%   [2013.07]%
+%   {2013.09}%
+%   {网站开发 @ 97 随访（初创公司）}%
+%   [\begin{itemize}
+%       \item 后端开发（Django），完成用户注册、数据存储和搜索等功能
+%       \item 前端开发（jQuery, AJAX），对患者各项指标随时间的变化进行可视化
+%     \end{itemize}]
+% \end{experiences}
+
+\end{document}

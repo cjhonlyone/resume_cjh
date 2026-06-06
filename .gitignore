@@ -12,3 +12,5 @@ dist/
 *.tar.bz2
 resume-en.pdf
 resume-zh.pdf
+resume-zh-ic.pdf
+*.synctex.gz
