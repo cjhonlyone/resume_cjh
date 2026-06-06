@@ -52,9 +52,9 @@
 \begin{abstract}
       信号与信息处理专业博士研究生，有 7 年数字电路、FPGA 与嵌入式系统设计开发经验，
       熟练掌握 Verilog 与 C/Python 编程，擅长 RTL 设计与可综合 IP 核开发。
-      主导设计过 NAND Flash 控制器、RISC-V 网络通信 SoC、扩频/QPSK 通信调制解调等多款 IP 核，
-      涵盖 AXI 总线、DMA、高速接口与高速实时信号处理的硬件实现。
-      有扎实的数学与信号处理理论基础，博士期间研究 MIMO 雷达波形优化算法（含梯度下降/自动微分等可硬件化方法）。
+      设计过 NAND Flash 控制器、RISC-V 网络通信 SoC、扩频/QPSK 通信调制解调等多款 IP 核，
+      涵盖高速接口与高速实时信号处理的硬件实现。
+      有扎实的数学与信号处理理论基础，博士期间研究 MIMO 雷达波形优化算法。
       在 \link{https://github.com/cjhonlyone}{GitHub} 上开源多个 FPGA/IP 项目，累计获得数百 Stars。
 
 \end{abstract}
@@ -122,8 +122,8 @@
 % 2) 资源占用（LUT/FF/BRAM/DSP）与工作频率 Fmax；3) RTL 是否可迁移至 ASIC 流程。无真实数据请勿填写。
 \begin{itemize}
       \item \textbf{数据采集系统 · AI 辅助开发实践}（2026年，研究所项目）\\
-            \textbf{技术栈：}C/C++, Verilog, FreeRTOS, Zynq/ZynqMP；GitHub Copilot / Claude Code\\
-            \textbf{项目：}配置驱动、分层解耦（HAL/OSAL/Core）的多通道数据采集系统，设计Portable层使一套代码兼容 Zynq-7000/ZynqMP 真实硬件与 Linux 仿真；设计日志结构存储引擎，后端兼容 NAND Flash/eMMC/SD；支持 TCP/UDP/USB 接口数据传输，实测 24MB/s。\\
+            \textbf{技术栈：}C/C++, Verilog（可综合 RTL）, FreeRTOS, Zynq/ZynqMP；GitHub Copilot / Claude Code\\
+            \textbf{核心功能：}配置驱动、分层解耦（HAL/OSAL/Core）的多通道数据采集系统，设计Portable层使一套代码兼容 Zynq-7000/ZynqMP 真实硬件与 Linux 仿真；设计日志结构存储引擎，后端兼容 NAND Flash/eMMC/SD；支持 TCP/UDP/USB 接口数据传输，实测 24MB/s。\\
             \textbf{AI 辅助开发：}以命令行工具链（Makefile + Vitis tcl脚本 + scpi 仪器控制）实现编译→加载→运行→日志全流程自动化；
             以\textbf{需求文档、单元/集成测试、API 注释与高频小提交的 Git 版本控制}约束 AI 能力边界、规避难维护代码，2 个月内完成从零到稳定。
 
@@ -140,6 +140,11 @@
             移植 LWIP 协议栈实现完整 TCP/IP 通信；
             为无 ARM 硬核的 FPGA 提供完整百兆网络通信开源参考实现。
 
+      \item \textbf{AXI IP 核设计套件}（2019-2025年，个人开源项目，\textbf{GitHub 80+ Stars}）\\
+            \textbf{包含组件：}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
+            \textbf{核心功能：}提供标准化、可复用的 AXI4-Lite IP 核库，简化 FPGA/SoC 系统集成；
+            经验证可复用，降低开发周期。
+
       \item \textbf{扩频通信系统}（2022年，研究所项目）\\
             \textbf{技术栈：}Verilog（可综合 RTL）, QPSK/OQPSK/BPSK\\
             \textbf{核心功能：}设计参数可配置的扩频通信 IP 核，支持多种调制方式与可变扩频码/序列长度；
@@ -147,22 +152,17 @@
             通道数一键配置便于并行处理；
             最高传输速率 70Mbps，适用于长距离抗干扰通信。
 
+      \item \textbf{高速波形采集系统}（2021年，企业项目）\\
+            \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, FTP 协议, SD 卡存储\\
+            \textbf{核心功能：}基于 ZYNQ 的高速波形采集系统，支持同时采集 4 路模拟信号；
+            实现外部（幅度/频率/数字波形解析）、软件、定时多种触发模式；
+            集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析。
+
       \item \textbf{QPSK 时分多址组网系统}（2019年，研究所项目）\\
             \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, PTP 协议\\
             \textbf{核心功能：}在 FPGA 中实现非相干 QPSK 调制解调 IP 核，支持可配置比特速率；
             结合 ZYNQ 的 ARM 核开发 TDMA 时隙分配算法，支持最多 64 节点同时通信；
             通过 PTP 协议实现\textbf{纳秒级时间同步}，保证 TDMA 时隙精度。
-
-      \item \textbf{多功能数据采集系统}（2021年，企业项目）\\
-            \textbf{技术栈：}Verilog（可综合 RTL）, ZYNQ, FTP 协议, SD 卡存储\\
-            \textbf{核心功能：}基于 ZYNQ 的多通道高速采集系统，支持同时采集 4 路模拟信号；
-            实现外部（幅度/频率/数字波形解析）、软件、定时多种触发模式；
-            集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析。
-
-      \item \textbf{AXI IP 核设计套件}（2019-2025年，个人开源项目，\textbf{GitHub 80+ Stars}）\\
-            \textbf{包含组件：}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
-            \textbf{核心功能：}提供标准化、可复用的 AXI4-Lite IP 核库，简化 FPGA/SoC 系统集成；
-            经验证可复用，显著降低开发周期。
 
       \item \textbf{早期视觉/软件项目}\\
             \textbf{朔黄铁路无人机检测系统}（2017，Python/OpenCV/Caffe/Qt C++/Fast R-CNN）：训练目标检测模型并制作铁路数据集，开发 Qt C++ 实时视频处理软件实现铁轨与无人机检测、分割、跟踪；\\
@@ -201,19 +201,22 @@
             \item 全国大学生数学竞赛二等奖
             \item 全国大学生电子设计竞赛北京市二等奖
             \item 北航校优秀毕业生
+            \item 北航校优秀团员
+            \item 北航新生一等奖学金
+            \item 北航科技/学科竞赛奖学金
       \end{itemize}
 \end{multicols}
 
 %======================================================================
-\sectionTitle{实验教学}{\faCogs}
+\sectionTitle{教学实验项目}{\faCogs}
 %======================================================================
 
-\textbf{助教工作}（精简）
+\textbf{FPGA/嵌入式培训指导}
 \begin{itemize}
       \item 多门本/研课程助教（《电子设计基础训练》《数字信号处理》《软件无线电》等），并参与电子设计竞赛集训的 \textbf{FPGA 与嵌入式系统设计}培训（2020-2025），获评\textbf{北航学院优秀助教}
 \end{itemize}
 
-\textbf{实验开发（硬件/电路设计）}
+\textbf{教学实验开发（硬件/电路设计）}
 \begin{itemize}
       \item 移植 OpenWifi、OpenOFDM、OpenAirInterface 等开源例程至通用实验板并编写实验指导书
       \item 设计 FM 通信实验板（分立元件 FM 调制解调电路，保留关键环路测试点），已用于 2 届教学
@@ -223,7 +226,7 @@
 
 \textbf{工具与软件开发（编程）}
 \begin{itemize}
-      \item \textbf{试卷批阅工具（Python+GUI）}：标记得分、统一导出与索引复核，累计处理 2000+ 份，\textbf{效率提升 70\%}
+      \item \textbf{试卷批阅工具（Python+GUI）}：标记得分、统一导出与索引复核，累计处理 5000+ 份
       \item \textbf{试卷扫描整理工具（Python+OpenCV+OCR）}：按学号自动识别/重命名与多页组合，\textbf{每学期省约 120 小时}，已在学院教务处批量使用
       \item \textbf{数字信号处理教学软件（MATLAB）}：实时信号处理与可视化，演示 DFT/FFT、滤波器设计、STFT、群延迟等，支持交互式参数调整
 \end{itemize}
