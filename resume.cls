@@ -93,7 +93,7 @@
 }{}
 
 % Font Awesome icon aliases
-\newcommand*{\birthdaySymbol}{\faBirthdayCake}
+\newcommand*{\birthdaySymbol}{\faCalendar}
 \newcommand*{\degreeSymbol}{\faGraduationCap}
 \newcommand*{\githubSymbol}{\faGithub}
 \newcommand*{\homeSymbol}{\faHome}
@@ -261,8 +261,8 @@
 
 % Photo:
 % \photo[
-%   shape=<circular|square>,    % default is circular
-%   position=<left|right>,      % default is left
+%   shape=<circular|square|natural>,  % default is circular
+%   position=<left|right>,            % default is left
 % ]{<width>}{<filename>}
 \define@key{photo}{shape}{\def\@photo@shape{#1}}
 \define@key{photo}{position}{\def\@photo@position{#1}}
@@ -278,8 +278,12 @@
         \tikz\path[fill overzoom image={#3}]
         rectangle (\linewidth, \linewidth);% (suppress blank)
       }{%
-        \tikz\path[fill overzoom image={#3}]
-        circle[radius=0.5\linewidth];% (suppress blank)
+        \ifdefstring{\@photo@shape}{natural}{%
+          \includegraphics[width=\linewidth]{#3}% (suppress blank)
+        }{%
+          \tikz\path[fill overzoom image={#3}]
+          circle[radius=0.5\linewidth];% (suppress blank)
+        }%
       }%
     \end{minipage}% (suppress blank)
   }
