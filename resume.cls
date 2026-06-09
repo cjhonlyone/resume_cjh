@@ -55,6 +55,7 @@
   \RequirePackage{xeCJK}
 }{}
 \RequirePackage{microtype}
+\RequirePackage{ulem}
 
 %
 % Hyperref
@@ -172,8 +173,8 @@
   \href{https://github.com/#1/#2}{\githubSymbol{} #1/#2}%
 }
 
-\newcommand*{\link}[2]{\textcolor{linkcolor}{\href{#1}{#2}}}
-
+% \newcommand*{\link}[2]{\textcolor{linkcolor}{\href{#1}{#2}}}
+\newcommand*{\link}[2]{\textcolor{linkcolor}{\href{#1}{\uline{#2}}}}
 % The scale step for icons.
 % A positive step to enlarge icons, and a negative step to reduce them.
 \def\@iconscale{1}

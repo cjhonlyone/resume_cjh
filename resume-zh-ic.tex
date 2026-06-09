@@ -53,7 +53,7 @@
       设计过 NAND Flash 控制器、扩频/QPSK 通信调制解调等多款 IP 核，
       涵盖高速接口与高速实时信号处理的硬件实现。注重工程化实践，习惯以工具链自动化、版本管理与可复用 IP 降低重复劳动。
       在 \link{https://github.com/cjhonlyone}{GitHub} 上开源多个 FPGA/IP 项目，累计获得数百 Stars。
-      有扎实的数学与信号处理理论基础，博士期间研究 MIMO 雷达波形优化算法。
+      有扎实的数学与信号处理理论基础，博士期间研究 MIMO 雷达波形优化算法，已发表3篇SCI、3篇EI论文。
       
 \end{abstract}
 
@@ -80,21 +80,12 @@
 %======================================================================
 \begin{educations}
       \education%
-      {2021.09}%
+      {2019.09}%
       [2026.06]%
       {北京航空航天大学}%
       {电子信息工程学院}%
       {信号与信息处理}%
-      {博士（硕转博）}
-
-      \separator{0.5ex}
-      \education%
-      {2019.09}%
-      [2021.06]%
-      {北京航空航天大学}%
-      {电子信息工程学院}%
-      {电子与通信工程}%
-      {硕士生（保研）}
+      {硕士生（保研）-> 博士（硕转博）}
 
       \separator{0.5ex}
       \education%
@@ -114,44 +105,44 @@
 \begin{itemize}
       \item {\textbf{数据采集系统 · AI 辅助开发实践}}（2026年，研究所项目，负责所有架构设计与代码实现，迭代中）\\
             \textcolor{gray}{\textbf{技术栈：}}C/C++, Verilog, FreeRTOS, Zynq/ZynqMP；GitHub Copilot / Claude Code\\
-            \textbf{核心功能：}配置驱动、分层解耦（HAL/OSAL/Core）的多通道数据采集系统，设计Portable层使一套代码兼容 Zynq-7000/ZynqMP 真实硬件与 Linux 仿真；设计日志结构存储引擎，后端兼容 NAND Flash/eMMC/SD；支持 TCP/UDP/USB 接口数据传输，实测 24MB/s。\\
-            \textbf{AI 辅助开发：}以命令行工具链（Makefile + Vitis tcl脚本 + SCPI 仪器控制）实现编译→加载→运行→日志全流程自动化；
+            \textcolor{gray}{\textbf{核心功能：}}配置驱动、分层解耦（HAL/OSAL/Core）的多通道数据采集系统，设计Portable层使一套代码兼容 Zynq-7000/ZynqMP 真实硬件与 Linux 仿真；设计日志结构存储引擎，后端兼容 NAND Flash/eMMC/SD；支持 TCP/UDP/USB 接口数据传输，实测 24MB/s。\\
+            \textcolor{gray}{\textbf{AI 辅助开发：}}以命令行工具链（Makefile + Vitis tcl脚本 + SCPI 仪器控制）实现编译→加载→运行→日志全流程自动化；
             以\textbf{需求文档、单元/集成测试、API 注释与高频小提交的 Git 版本控制}约束 AI 能力边界、规避难维护代码，2 个月内完成从零到稳定可用。
 
       \item {\textbf{多路 FLASH 同步控制器}}（2020-2021年，个人开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 109 Stars 46 Forks}}）\\
             \textcolor{gray}{\textbf{技术栈：}}Verilog, AXI4 总线, DMA\\
-            \textbf{核心功能：}设计支持主要 ONFI 2.1 标准的多路 NAND Flash 控制器 IP，兼容多种 Flash 型号；
+            \textcolor{gray}{\textbf{核心功能：}}设计支持主要 ONFI 2.1 标准的多路 NAND Flash 控制器 IP，兼容多种 Flash 型号；
             实现 Multiplane-cache 写入模式优化吞吐；
             通过 AXI4 总线与处理器通信并支持 DMA 高速传输；
             实测写入 48MB/s、读取 93MB/s。
 
       \item {\textbf{基于 RISC-V 的网络通信 SoC 设计}}（2020年，个人开源项目，\link{https://github.com/cjhonlyone/picorv32_Xilinx}{\textbf{GitHub 79 Stars 22 Forks}}）\\
             \textcolor{gray}{\textbf{技术栈：}}RISC-V, PicoRV32, Verilog, LWIP\\
-            \textbf{核心功能：}集成 PicoRV32 RISC-V 软核、128KB RAM、以太网控制器、DMA 控制器；
+            \textcolor{gray}{\textbf{核心功能：}}集成 PicoRV32 RISC-V 软核、128KB RAM、以太网控制器、DMA 控制器；
             移植 LWIP 协议栈实现完整 TCP/IP 通信；
             为无 ARM 硬核的 FPGA 提供完整百兆网络通信开源参考实现。
 
       \item {\textbf{AXI IP 核设计套件}}（2019-2025年，个人开源项目，\textbf{GitHub 80+ Stars}）\\
-            \textbf{包含组件：}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
-            \textbf{核心功能：}提供标准化、可复用的 AXI4-Lite IP 核库，简化 FPGA/SoC 系统集成；
+            \textcolor{gray}{\textbf{包含组件：}}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
+            \textcolor{gray}{\textbf{核心功能：}}提供标准化、可复用的 AXI4-Lite IP 核库，简化 FPGA/SoC 系统集成；
             经验证可复用，降低开发周期。
 
       \item {\textbf{扩频通信系统}}（2022年，研究所项目，负责所有架构设计与代码实现，已结项）\\
             \textcolor{gray}{\textbf{技术栈：}}Verilog, QPSK/OQPSK/BPSK\\
-            \textbf{核心功能：}设计参数可配置的扩频通信 IP 核，支持多种调制方式与可变扩频码/序列长度；
+            \textcolor{gray}{\textbf{核心功能：}}设计参数可配置的扩频通信 IP 核，支持多种调制方式与可变扩频码/序列长度；
             集成相干解调（码环与载波环同步）模块；
             通道数一键配置便于并行处理；
             最高传输速率 70Mbps，适用于长距离抗干扰通信。
 
       \item {\textbf{高速波形采集系统}}（2021年，企业项目，负责所有架构设计与代码实现，已量产5000+）\\
             \textcolor{gray}{\textbf{技术栈：}}Verilog, ZYNQ, FTP 协议, SD 卡存储\\
-            \textbf{核心功能：}基于 ZYNQ 的高速波形采集系统，支持同时采集 4 路模拟信号；
+            \textcolor{gray}{\textbf{核心功能：}}基于 ZYNQ 的高速波形采集系统，支持同时采集 4 路模拟信号；
             实现外部（幅度/频率/数字波形解析）、软件、定时多种触发模式；
             集成 SD 卡存储与历史数据自动清理，支持 FTP 远传与实时波形分析。
 
       \item {\textbf{QPSK 时分多址组网系统}}（2019年，研究所项目，负责所有架构设计与代码实现，已结项）\\
             \textcolor{gray}{\textbf{技术栈：}}Verilog, ZYNQ, PTP 协议\\
-            \textbf{核心功能：}在 FPGA 中实现非相干 QPSK 调制解调 IP 核，支持可配置比特速率；
+            \textcolor{gray}{\textbf{核心功能：}}在 FPGA 中实现非相干 QPSK 调制解调 IP 核，支持可配置比特速率；
             结合 ZYNQ 的 ARM 核开发 TDMA 时隙分配算法，支持最多 64 节点同时通信；
             通过 PTP 协议实现\textbf{纳秒级时间同步}，保证 TDMA 时隙精度。
 
