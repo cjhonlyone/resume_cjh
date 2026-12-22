@@ -16,6 +16,11 @@
 文件说明
 --------
 
+每次推送到 `main` 分支后，GitHub Actions 会自动编译两份 PDF 并发布到
+[Release `latest`](https://github.com/cjhonlyone/resume_cjh/releases/tag/latest)：
+[resume-zh.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh.pdf) ・
+[resume-zh-ic.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh-ic.pdf)
+
 | 文件 | 说明 |
 | --- | --- |
 | [`resume-zh.tex`](resume-zh.tex) / [`resume-zh.pdf`](resume-zh.pdf) | 中文简历（通用版，侧重科研与教学） |
@@ -71,6 +76,11 @@ Contact: caojiahui@buaa.edu.cn ・ GitHub [@cjhonlyone](https://github.com/cjhon
 
 Files
 -----
+
+On every push to `main`, GitHub Actions builds both PDFs and publishes them to the
+[`latest` release](https://github.com/cjhonlyone/resume_cjh/releases/tag/latest):
+[resume-zh.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh.pdf) ・
+[resume-zh-ic.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh-ic.pdf)
 
 | File | Description |
 | --- | --- |
