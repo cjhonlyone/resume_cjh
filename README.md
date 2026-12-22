@@ -1,147 +1,53 @@
-My Resume and LaTeX Template
-============================
+曹嘉辉的简历
+============
 
-Introduction
-------------
-This repository holds my [resume](resume-zh+en.pdf) (Chinese and English) and
-the [LaTeX template](resume.cls).
+北京航空航天大学 电子信息工程学院 信号与信息处理专业博士（2026 年毕业），现从事 IC 设计工作，前端与后端均有涉及。
 
-The LaTeX template is based on the
-[YACC: Another Awesome CV](https://github.com/darwiin/yaac-another-awesome-cv)
-by Christophe Roger, which is further based on the
-[Plasmati Graduate CV](https://www.latextemplates.com/template/plasmati-graduate-cv)
-by Alessandro Plasmati.
+- 博士期间研究方向：MIMO 雷达波形设计与信号处理、软件定义无线电、高速实时信号处理
+- 工程经验：7 年 FPGA / 数字电路 / 嵌入式系统设计开发，熟悉 Verilog、C、Python
+- 科研成果：以第一作者发表 SCI 论文 3 篇、EI 会议论文 3 篇（IEEE TAES、Electronics Letters、IEEE Radar Conf. 等）
+- 开源项目：
+  - [NandFlashController](https://github.com/cjhonlyone/NandFlashController)：支持 ONFI 2.1 的多路 NAND Flash 控制器 IP
+  - [picorv32_Xilinx](https://github.com/cjhonlyone/picorv32_Xilinx)：基于 PicoRV32 RISC-V 软核的网络通信 SoC
+  - AXI IP 核套件：[ADC-lvds](https://github.com/cjhonlyone/ADC-lvds)、[axi_dna](https://github.com/cjhonlyone/axi_dna)、[axi_max1270](https://github.com/cjhonlyone/axi_max1270) 等
 
-This template is also available on
-[Overleaf](https://www.overleaf.com/latex/templates/simple-resume-template-for-new-graduate-ying-jie-sheng-jian-li-mo-ban/hxrntvmmvnqt).
-Welcome to try it and report back.
+联系方式：caojiahui@buaa.edu.cn ・ GitHub [@cjhonlyone](https://github.com/cjhonlyone)
 
-Usage
------
-* Linux
+文件说明
+--------
 
-  1. Install XeLaTeX, latexmk, GNU Make, and GhostScript packages;
-  2. Install the [required fonts](#required-fonts);
-  3. Replace `resume-zh.tex` and `resume-en.tex` with your versions;
-  4. Compile to PDFs with a simple `make` :-)
+| 文件 | 说明 |
+| --- | --- |
+| [`resume-zh.tex`](resume-zh.tex) / [`resume-zh.pdf`](resume-zh.pdf) | 中文简历（通用版，侧重科研与教学） |
+| [`resume-zh-ic.tex`](resume-zh-ic.tex) / [`resume-zh-ic.pdf`](resume-zh-ic.pdf) | 中文简历（芯片 / FPGA 设计岗位版） |
+| [`resume.cls`](resume.cls) | LaTeX 简历模板 |
+| `resume-en.tex` | 英文版（尚未更新，仍为模板原作者内容） |
 
-* Windows
+编译
+----
 
-  1. Install [MiKTeX](https://miktex.org/);
-  2. Install the [required fonts](#required-fonts);
-  3. Replace `resume-zh.tex` and `resume-en.tex` with your versions;
-  4. Open `resume-*.tex` in TeXWorks, choose `XeLaTeX` to compile,
-     and confirm the prompts to install the missing packages along
-     the run.
+需要 XeLaTeX、latexmk，以及字体 IBM Plex（Serif、Mono）、Noto Serif CJK SC 和 LaTeX 宏包 `fontawesome5`。
+Debian/Ubuntu 下可执行：
 
-* Docker or Podman
+```sh
+sudo apt install texlive-xetex latexmk texlive-fonts-extra fonts-ibm-plex fonts-noto-cjk
+```
 
-  Just run `make docker` or `make podman`.
+然后编译单个文件：
 
-Font Awesome 5
---------------
-**NOTE**:
-The [fontawesome5 package](https://www.ctan.org/pkg/fontawesome5) from CTAN
-is used, which is more advanced and bundles with the font files.
+```sh
+latexmk -xelatex resume-zh.tex
+latexmk -xelatex resume-zh-ic.tex
+```
 
-The original [fontawesome5](fontawesome5/) contents are now obsolete but kept
-for reference.
+也可以用 `make docker` / `make podman` 在容器中编译。
 
-<blockquote>
+致谢与许可
+----------
 
-I wrote a simple tool [`make-fontawesome5.py`](fontawesome5/make-fontawesome5.py),
-which will download the latest icon list from the
-[Font Awesome](https://github.com/FortAwesome/Font-Awesome) project
-and then generate the LaTeX style file for using the latest
-**Font Awesome 5** fonts (the *free* edition) in LaTeX.
+简历模板来自 [Weitian LI 的 resume](https://github.com/liweitianux/resume)，其又基于
+[YAAC: Another Awesome CV](https://github.com/darwiin/yaac-another-awesome-cv) 和
+[Plasmati Graduate CV](https://www.latextemplates.com/template/plasmati-graduate-cv)。
 
-This Python script requires the [`PyYAML`](https://github.com/yaml/pyyaml)
-package, which can be installed with `pip3 install --user PyYAML`
-or `sudo apt install python3-yaml`.
-
-A pre-generated style file [`fontawesome5.sty`](fontawesome5/fontawesome5.sty)
-(matches Font Awesome **v5.15.4**) is also provided.
-
-The Font Awesome fonts are designed by the
-[Font Awesome project](https://fontawesome.com/)
-and can be obtained from [here](https://fontawesome.com/v5/download).
-**NOTE**:
-All the following 3 fonts should be installed into the system:
-* Font Awesome 5 Free
-  (generic icons in regular style, much less than the solid style)
-* Font Awesome 5 Free Solid
-  (generic icons in solid style)
-* Font Awesome 5 Free Brands
-  (various brand icons)
-
-i.e., the following 3 OTF files are needed:
-* `Font Awesome 5 Free-Regular-400.otf`
-* `Font Awesome 5 Free-Solid-900.otf`
-* `Font Awesome 5 Brands-Regular-400.otf`
-
-</blockquote>
-
-### Installation
-
-* Linux (Debian 12/bookworm)
-
-  - Method 1: Install the `texlive-fonts-extra` package, but it pulls off
-    lots of fonts and costs ~1.6GB disk space!
-  - Method 2: Manually install the `fontawesome5` package to `~/texmf`
-    with the `tlmgr` (TeX Live Manager) tool:
-    (1) initialize the user tree: `tlmgr --usermode init-usertree`;
-    (2) install the package: `tlmgr --usermode install fontawesome5`.
-
-* Windows (MiKTeX 22.10)
-
-  MiKTeX will auto prompt for the missing package, so just confirm to
-  install it.
-
-Required Fonts
---------------
-Besides the Font Awesome fonts, this template also requires the following
-opensource fonts:
-
-* [IBM Plex](https://github.com/IBM/plex) (Serif, Mono)
-
-  Download the `OpenType.zip` archive from the
-  [releases](https://github.com/IBM/plex/releases) page,
-  and then extract the `IBM-Plex-Serif` and `IBM-Plex-Mono` directories
-  and install them.
-
-* [Noto Serif CJK](https://github.com/notofonts/noto-cjk)
-
-  Download the `NotoSerifCJKsc.zip` archive
-  (Language Specific OTFs Simplified Chinese) from the
-  [releases](https://github.com/notofonts/noto-cjk/releases) page,
-  and then install all of them.
-
-On Debian Linux, simply do `apt install fonts-ibm-plex fonts-noto-cjk`.
-
-Of course, you can use the fonts you prefer by modifying the template directly.
-However, you may need to tweak the
-[column width `\leftcolwidth` in the template](resume.cls)
-accordingly.
-
-Fonts Installation
-------------------
-On **Linux** systems, create a directory for each font family under
-`~/.local/share/fonts`, then copy the font files (OTF or TTF) over,
-then execute `fc-cache -f` to refresh the font cache, done.
-
-Take the *Font Awesome* font family as an example:
-
-1. `mkdir -p ~/.local/share/fonts/FontAwesome`
-2. `cp <font-awesome-otf-files> ~/.local/share/fonts/FontAwesome/`
-3. `fc-cache -fv`
-4. check the fonts correctly installed: `fc-list | grep 'FontAwesome'`
-
-License
--------
-* The LaTeX class [`resume.cls`](resume.cls) is distributed under the
-  [LaTeX Project Public License (LPPL) Version 1.3c](https://www.latex-project.org/lppl.txt).
-* The tool [`make-fontawesome5.py`](fontawesome5/make-fontawesome5.py)
-  is distributed under the
-  [MIT License](https://opensource.org/licenses/MIT).
-* All content files are published under the
-  [CC BY 4.0 License](https://creativecommons.org/licenses/by/4.0/).
+- 模板 [`resume.cls`](resume.cls) 遵循 [LPPL 1.3c](https://www.latex-project.org/lppl.txt)
+- 简历内容遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

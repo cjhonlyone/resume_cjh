@@ -219,14 +219,14 @@
             结合ZYNQ的ARM核开发TDMA时隙分配算法，支持最多64个节点同时通信；
             通过PTP协议实现\textbf{纳秒级时间同步}，保证TDMA时隙分配精度。
 
-      \item \textbf{多路FLASH同步控制器}（2020-2021年，主要负责，开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 96 Stars 43 Forks}}）\\
+      \item \textbf{多路FLASH同步控制器}（2020-2021年，主要负责，开源项目，\link{https://github.com/cjhonlyone/NandFlashController}{\textbf{GitHub 109 Stars 46 Forks}}）\\
             \textbf{技术栈：}Verilog, ONFI 2.1, AXI总线, DMA\\
             \textbf{核心功能：}设计支持ONFI 2.1标准的多路FLASH控制器IP，兼容多种FLASH型号；
             实现Multiplane-cache写入模式，优化数据传输效率；
             通过AXI4总线与处理器通信，支持DMA高速数据传输；
             实测写入速度48MB/s，读取速度93MB/s。
 
-      \item \textbf{基于RISC-V的网络通信SoC设计}（2020年，主要负责，开源项目，\link{https://github.com/cjhonlyone/picorv32_Xilinx}{\textbf{GitHub 73 Stars 21 Forks}}）\\
+      \item \textbf{基于RISC-V的网络通信SoC设计}（2020年，主要负责，开源项目，\link{https://github.com/cjhonlyone/picorv32_Xilinx}{\textbf{GitHub 79 Stars 22 Forks}}）\\
             \textbf{技术栈：}RISC-V, PicoRV32, Verilog, LWIP, DMAC\\
             \textbf{核心功能：}集成PicoRV32 RISC-V软核、128KB RAM、以太网控制器、DMA控制器；
             移植LWIP协议栈，实现完整的TCP/IP网络通信功能；
@@ -248,7 +248,7 @@
             通道数量支持一键配置，便于多通道并行处理；
             最高传输速率70Mbps，适用于长距离抗干扰通信。
 
-      \item \textbf{AXI IP核设计套件}（2019-2025年，主要负责，开源项目，\textbf{GitHub 10 Stars}）\\
+      \item \textbf{AXI IP核设计套件}（2019-2025年，主要负责，开源项目，\textbf{GitHub 80+ Stars}）\\
             \textbf{包含组件：}\link{https://github.com/cjhonlyone/ADC-lvds}{ADC\_LVDS}、\link{https://github.com/cjhonlyone/axi_dna}{AXI\_DNA}、\link{https://github.com/cjhonlyone/axi-lite-master-interface}{AXI-Lite主机接口}、\link{https://github.com/cjhonlyone/axi_max1270}{AXI\_MAX1270 ADC控制器}、\link{https://github.com/cjhonlyone/uhd_gpio_spi}{UHD\_SPI接口}、\link{https://github.com/cjhonlyone/uhd-build-docker}{UHD/ADI Docker编译环境}\\
             \textbf{核心功能：}提供标准化、可复用的AXI总线IP核，简化FPGA系统集成；
             支持AXI4-Lite协议，便于与各种处理器和SoC平台集成；
