@@ -23,10 +23,7 @@
                 "-xelatex",
                 "-outdir=%OUTDIR%",
                 "%DOC%"
-            ],
-            "env": {
-                "TEXINPUTS": ".:..::"
-            }
+            ]
         }
     ],
     "outline.problems.colors": true,
