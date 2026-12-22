@@ -1,6 +1,8 @@
 曹嘉辉的简历
 ============
 
+> 📄 **完整简历（PDF）**：[通用版 resume-zh.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh.pdf) ・ [IC 设计岗位版 resume-zh-ic.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh-ic.pdf)
+
 北京航空航天大学 电子信息工程学院 信号与信息处理专业博士（2026 年毕业），现从事 IC 设计工作，前端与后端均有涉及。
 
 - 博士期间研究方向：MIMO 雷达波形设计与信号处理、软件定义无线电、高速实时信号处理
@@ -17,14 +19,12 @@
 --------
 
 每次推送到 `main` 分支后，GitHub Actions 会自动编译两份 PDF 并发布到
-[Release `latest`](https://github.com/cjhonlyone/resume_cjh/releases/tag/latest)：
-[resume-zh.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh.pdf) ・
-[resume-zh-ic.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh-ic.pdf)
+[Release `latest`](https://github.com/cjhonlyone/resume_cjh/releases/tag/latest)，仓库中不再保存 PDF 文件。
 
 | 文件 | 说明 |
 | --- | --- |
-| [`resume-zh.tex`](resume-zh.tex) / [`resume-zh.pdf`](resume-zh.pdf) | 中文简历（通用版，侧重科研与教学） |
-| [`resume-zh-ic.tex`](resume-zh-ic.tex) / [`resume-zh-ic.pdf`](resume-zh-ic.pdf) | 中文简历（芯片 / FPGA 设计岗位版） |
+| [`resume-zh.tex`](resume-zh.tex) | 中文简历（通用版，侧重科研与教学） |
+| [`resume-zh-ic.tex`](resume-zh-ic.tex) | 中文简历（芯片 / FPGA 设计岗位版） |
 | [`resume.cls`](resume.cls) | LaTeX 简历模板 |
 
 编译
@@ -61,6 +61,8 @@ latexmk -xelatex resume-zh-ic.tex
 Jiahui Cao's Resume
 ===================
 
+> 📄 **Full resume (PDF, in Chinese)**: [general version resume-zh.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh.pdf) ・ [IC design version resume-zh-ic.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh-ic.pdf)
+
 Ph.D. in Signal and Information Processing from the School of Electronic and Information Engineering,
 Beihang University (2026). Currently working in IC design, covering both front-end and back-end.
 
@@ -78,14 +80,12 @@ Files
 -----
 
 On every push to `main`, GitHub Actions builds both PDFs and publishes them to the
-[`latest` release](https://github.com/cjhonlyone/resume_cjh/releases/tag/latest):
-[resume-zh.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh.pdf) ・
-[resume-zh-ic.pdf](https://github.com/cjhonlyone/resume_cjh/releases/download/latest/resume-zh-ic.pdf)
+[`latest` release](https://github.com/cjhonlyone/resume_cjh/releases/tag/latest); PDFs are no longer stored in the repository.
 
 | File | Description |
 | --- | --- |
-| [`resume-zh.tex`](resume-zh.tex) / [`resume-zh.pdf`](resume-zh.pdf) | Chinese resume (general version, focused on research and teaching) |
-| [`resume-zh-ic.tex`](resume-zh-ic.tex) / [`resume-zh-ic.pdf`](resume-zh-ic.pdf) | Chinese resume (for IC / FPGA design positions) |
+| [`resume-zh.tex`](resume-zh.tex) | Chinese resume (general version, focused on research and teaching) |
+| [`resume-zh-ic.tex`](resume-zh-ic.tex) | Chinese resume (for IC / FPGA design positions) |
 | [`resume.cls`](resume.cls) | LaTeX resume template |
 
 Build
