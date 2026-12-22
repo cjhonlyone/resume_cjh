@@ -50,3 +50,59 @@ latexmk -xelatex resume-zh-ic.tex
 
 - 模板 [`resume.cls`](resume.cls) 遵循 [LPPL 1.3c](https://www.latex-project.org/lppl.txt)
 - 简历内容遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+---
+
+Jiahui Cao's Resume
+===================
+
+Ph.D. in Signal and Information Processing from the School of Electronic and Information Engineering,
+Beihang University (2026). Currently working in IC design, covering both front-end and back-end.
+
+- Ph.D. research: MIMO radar waveform design and signal processing, software-defined radio, high-speed real-time signal processing
+- Engineering: 7 years of FPGA / digital circuit / embedded system design; proficient in Verilog, C and Python
+- Publications: 3 SCI journal papers and 3 EI conference papers as first author (IEEE TAES, Electronics Letters, IEEE Radar Conf., etc.)
+- Open-source projects:
+  - [NandFlashController](https://github.com/cjhonlyone/NandFlashController): multi-channel NAND Flash controller IP compliant with ONFI 2.1
+  - [picorv32_Xilinx](https://github.com/cjhonlyone/picorv32_Xilinx): networking SoC built around the PicoRV32 RISC-V soft core
+  - AXI IP core suite: [ADC-lvds](https://github.com/cjhonlyone/ADC-lvds), [axi_dna](https://github.com/cjhonlyone/axi_dna), [axi_max1270](https://github.com/cjhonlyone/axi_max1270), etc.
+
+Contact: caojiahui@buaa.edu.cn ・ GitHub [@cjhonlyone](https://github.com/cjhonlyone)
+
+Files
+-----
+
+| File | Description |
+| --- | --- |
+| [`resume-zh.tex`](resume-zh.tex) / [`resume-zh.pdf`](resume-zh.pdf) | Chinese resume (general version, focused on research and teaching) |
+| [`resume-zh-ic.tex`](resume-zh-ic.tex) / [`resume-zh-ic.pdf`](resume-zh-ic.pdf) | Chinese resume (for IC / FPGA design positions) |
+| [`resume.cls`](resume.cls) | LaTeX resume template |
+
+Build
+-----
+
+Requires XeLaTeX, latexmk, the fonts IBM Plex (Serif, Mono) and Noto Serif CJK SC, and the LaTeX package `fontawesome5`.
+On Debian/Ubuntu:
+
+```sh
+sudo apt install texlive-xetex latexmk texlive-fonts-extra fonts-ibm-plex fonts-noto-cjk
+```
+
+Then build each file:
+
+```sh
+latexmk -xelatex resume-zh.tex
+latexmk -xelatex resume-zh-ic.tex
+```
+
+Or simply run `make` to build both, or `make docker` / `make podman` to build in a container.
+
+Credits & License
+-----------------
+
+The template is based on [Weitian LI's resume](https://github.com/liweitianux/resume), which in turn is based on
+[YAAC: Another Awesome CV](https://github.com/darwiin/yaac-another-awesome-cv) and
+[Plasmati Graduate CV](https://www.latextemplates.com/template/plasmati-graduate-cv).
+
+- The template [`resume.cls`](resume.cls) is licensed under [LPPL 1.3c](https://www.latex-project.org/lppl.txt)
+- The resume content is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

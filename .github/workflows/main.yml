@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
   # upon pull requests
   pull_request:
-  # upon push to 'master' branch
+  # upon push to 'main' branch
   push:
     branches:
-    - master
+    - main
 
 jobs:
   ubuntu_24_04:
