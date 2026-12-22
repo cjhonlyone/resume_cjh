@@ -21,7 +21,6 @@
 | [`resume-zh.tex`](resume-zh.tex) / [`resume-zh.pdf`](resume-zh.pdf) | 中文简历（通用版，侧重科研与教学） |
 | [`resume-zh-ic.tex`](resume-zh-ic.tex) / [`resume-zh-ic.pdf`](resume-zh-ic.pdf) | 中文简历（芯片 / FPGA 设计岗位版） |
 | [`resume.cls`](resume.cls) | LaTeX 简历模板 |
-| `resume-en.tex` | 英文版（尚未更新，仍为模板原作者内容） |
 
 编译
 ----
@@ -40,7 +39,7 @@ latexmk -xelatex resume-zh.tex
 latexmk -xelatex resume-zh-ic.tex
 ```
 
-也可以用 `make docker` / `make podman` 在容器中编译。
+也可以直接 `make` 编译两份简历，或用 `make docker` / `make podman` 在容器中编译。
 
 致谢与许可
 ----------

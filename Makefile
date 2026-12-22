@@ -1,20 +1,13 @@
 DEPS:= resume.cls
-SRCS:= resume-zh.tex resume-en.tex
+SRCS:= resume-zh.tex resume-zh-ic.tex
 PDFS:= $(SRCS:%.tex=%.pdf)
-PDFCAT:= resume-zh+en.pdf
 
 DATE= $(shell date +%Y%m%d)
 DISTDIR= resume.$(DATE)
 
-all: $(PDFCAT)
-en: resume-en.pdf
+all: $(PDFS)
 zh: resume-zh.pdf
-
-$(PDFCAT): $(PDFS)
-	gs -dBATCH -dNOPAUSE -dPrinted=false \
-		-sDEVICE=pdfwrite \
-		-sOutputFile=$@ \
-		$(PDFS)
+ic: resume-zh-ic.pdf
 
 %.pdf: %.tex $(DEPS)
 	latexmk -xelatex $<
@@ -36,7 +29,7 @@ cleanall:
 		latexmk -C $$f; \
 	done
 
-.PHONY: all en zh dist clean cleanall
+.PHONY: all zh ic dist clean cleanall
 
 DOCKER_CLI?=	sudo docker
 DOCKER_IMAGE:=	resume:test
